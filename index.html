@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KrishiVaani — Voice-based AI agricultural advisory system for farmers. Get crop management tips, weather forecasts, and market prices using voice commands in multiple languages." />
+  <meta name="theme-color" content="#0a1628" />
+  <title>KrishiVaani — Voice Agricultural Advisory</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+</head>
+<body>
+  <div id="app">
+    <!-- Offline Banner -->
+    <div id="offline-banner" class="offline-banner hidden">
+      <span class="offline-icon">📡</span>
+      <span id="offline-text">You are offline — using cached data</span>
+    </div>
+
+    <!-- Header -->
+    <header id="app-header" class="app-header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">🌾</span>
+          <h1 class="logo-text">KrishiVaani</h1>
+        </div>
+        <p class="tagline" id="tagline">Your Voice-Powered Farm Advisor</p>
+      </div>
+      <div class="header-right">
+        <div id="language-selector"></div>
+        <div class="connection-status" id="connection-status">
+          <span class="status-dot online"></span>
+          <span id="status-text">Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Left Panel: Dashboard -->
+      <section class="dashboard-panel" id="dashboard-panel">
+        <!-- Weather Widget -->
+        <div class="widget weather-widget glass-card" id="weather-widget">
+          <div class="widget-header">
+            <span class="widget-icon">🌤️</span>
+            <h2 id="weather-title">Weather Forecast</h2>
+          </div>
+          <div class="weather-content" id="weather-content">
+            <div class="weather-loading">
+              <div class="spinner"></div>
+              <p id="loading-weather-text">Loading weather...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Crop Actions -->
+        <div class="widget crops-widget glass-card" id="crops-widget">
+          <div class="widget-header">
+            <span class="widget-icon">🌱</span>
+            <h2 id="crops-title">Crop Advisory</h2>
+          </div>
+          <div class="crop-grid" id="crop-grid"></div>
+        </div>
+
+        <!-- Market Prices -->
+        <div class="widget market-widget glass-card" id="market-widget">
+          <div class="widget-header">
+            <span class="widget-icon">📊</span>
+            <h2 id="market-title">Market Prices</h2>
+          </div>
+          <div class="market-content" id="market-content"></div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Voice Interaction -->
+      <section class="voice-panel glass-card" id="voice-panel">
+        <div class="voice-header">
+          <h2 id="voice-title">Ask Your Farm Assistant</h2>
+          <p class="voice-subtitle" id="voice-subtitle">Tap the mic and speak your question</p>
+        </div>
+
+        <!-- Mic Button -->
+        <div class="mic-container">
+          <div class="mic-ripple" id="mic-ripple"></div>
+          <button class="mic-button" id="mic-button" aria-label="Start voice input">
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            <svg class="stop-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Transcription Display -->
+        <div class="transcription-area" id="transcription-area">
+          <div class="transcription-label" id="transcription-label">Your question will appear here...</div>
+          <div class="transcription-text" id="transcription-text"></div>
+        </div>
+
+        <!-- Text Input Fallback -->
+        <div class="text-input-area">
+          <input type="text" id="text-input" class="text-input" placeholder="Or type your question here..." />
+          <button id="send-button" class="send-button" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Response Area -->
+        <div class="response-area" id="response-area">
+          <div class="conversation-history" id="conversation-history">
+            <!-- Welcome message will be injected here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p id="footer-text">KrishiVaani © 2026 — Empowering Farmers with AI Voice Technology</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
